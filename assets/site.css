@@ -1,0 +1,92 @@
+/* スマート子育てラボ 共通スタイル（外部フォント・外部ライブラリなし） */
+:root{
+  --c-main:#2f7d5b; --c-main-dark:#215a42; --c-accent:#f2a33a; --c-bg:#fbf8f1; --c-card:#fff;
+  --c-text:#2b2b2b; --c-sub:#666; --c-line:#e3dccb; --c-note:#fff6df;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font-size:17px;line-height:1.85;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif}
+.site-header{background:var(--c-main);color:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.site-header .brand{font-weight:700;font-size:1.05rem;color:#fff;text-decoration:none}
+.site-header nav a{color:#fff;font-size:.9rem;margin-right:12px;text-decoration:underline;text-underline-offset:3px}
+main{max-width:880px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.6rem;line-height:1.4;margin:.4em 0 .5em}
+h2{font-size:1.28rem;margin:2.2em 0 .6em;padding-left:.6em;border-left:6px solid var(--c-main)}
+h3{font-size:1.08rem;margin:1.6em 0 .4em}
+p{margin:.7em 0}
+a{color:var(--c-main-dark)}
+.lead{font-size:1.05rem}
+.card{background:var(--c-card);border:1px solid var(--c-line);border-radius:12px;padding:16px;margin:16px 0}
+.note{background:var(--c-note);border:1px solid #ecd9a4;border-radius:10px;padding:12px 14px;font-size:.95rem;margin:16px 0}
+.small{font-size:.88rem;color:var(--c-sub)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:0;background:#fff;font-size:.95rem;line-height:1.6}
+th,td{border:1px solid var(--c-line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef5f0}
+caption{caption-side:top;text-align:left;font-weight:700;padding:4px 0}
+.btn{display:inline-block;background:var(--c-main);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:1rem;
+  font-weight:700;text-decoration:none;cursor:pointer;margin:4px 6px 4px 0}
+.btn:hover{background:var(--c-main-dark)}
+.btn.sub{background:#fff;color:var(--c-main-dark);border:2px solid var(--c-main)}
+.cta{background:#fff;border:2px solid var(--c-accent);border-radius:14px;padding:16px;margin:28px 0}
+.cta h2{margin-top:0;border:0;padding:0}
+.cta .btn{background:var(--c-accent);color:#3a2600}
+.form-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.form-grid{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:700;font-size:.95rem}
+select,input[type=text]{width:100%;font-size:1rem;padding:10px;border:1px solid #bbb;border-radius:8px;background:#fff;margin-top:4px}
+.check{font-weight:400}
+.check input{width:1.1em;height:1.1em;vertical-align:-2px;margin-right:6px}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+.site-footer{border-top:1px solid var(--c-line);background:#f3eddc;font-size:.9rem}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:16px}
+.site-footer h2{font-size:1rem;border:0;padding:0;margin:.6em 0 .3em}
+.site-footer ul{margin:.3em 0;padding-left:1.3em}
+
+/* 九九プリント */
+.sheet{background:#fff;border:1px solid var(--c-line);border-radius:6px;padding:18px;margin:16px 0}
+.sheet-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:12px;font-size:1.05rem}
+.sheet-head .title{font-weight:700}
+.sheet-head .blank{display:inline-block;min-width:7em;border-bottom:1px solid #333}
+.problems{display:grid;gap:10px 28px;list-style:none;margin:0;padding:0;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.problems.c2{grid-template-columns:repeat(2,1fr)}
+.problems.c3{grid-template-columns:repeat(3,1fr)}
+.problems.c4{grid-template-columns:repeat(4,1fr)}
+.problems li{display:flex;align-items:baseline;gap:.4em;border-bottom:1px dotted #aaa;padding:4px 0;white-space:nowrap}
+.problems .no{font-size:.75rem;color:#777;min-width:1.8em}
+.problems .ans{font-weight:700;color:#b22}
+.answer-sheet .sheet-head{border-color:#b22}
+.sheet-foot{margin-top:10px;font-size:.85rem;color:#666;text-align:right}
+@media(max-width:520px){.problems.c3,.problems.c4{grid-template-columns:repeat(2,1fr)}.problems{font-size:1.1rem}}
+
+/* 印刷 */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:12pt;line-height:1.6}
+  .site-header,.site-footer,.no-print,.cta,.note,.tool-controls,main > section:not(.print-area),main > h1,main > p,main > .card{display:none !important}
+  main{max-width:none;padding:0}
+  .print-area{display:block !important}
+  .sheet{border:0;padding:0;margin:0;border-radius:0}
+  .problems{font-size:16pt;gap:9mm 12mm}
+  .problems li{border-bottom:1px solid #999;padding:3mm 0}
+  .answer-sheet{break-before:page;page-break-before:always}
+  .sheet-head{font-size:13pt}
+  .table-wrap{overflow:visible}
+  a{color:#000;text-decoration:none}
+}
+/* 印刷物ではない通常ページの印刷（締切表・相場表） */
+@media print{
+  body.doc-page .site-header,body.doc-page .site-footer{display:block !important}
+  body.doc-page main > h1,body.doc-page main > p,body.doc-page main > .card,body.doc-page main > section{display:block !important}
+  body.doc-page .note{display:block !important}
+  body.doc-page .cta{display:none !important}
+  body.doc-page .site-header{background:#fff;color:#000;border-bottom:1px solid #000}
+  body.doc-page .site-header a{color:#000}
+  body.doc-page nav{display:none}
+  body.doc-page table{min-width:0;font-size:10pt}
+  body.doc-page h2{break-after:avoid}
+  body.doc-page tr{break-inside:avoid}
+}

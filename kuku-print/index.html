@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>九九プリント 無料｜段・問題数を選んでA4印刷（答え付き）｜スマート子育てラボ</title>
+<meta name="description" content="九九の練習プリントを無料で作れます。1〜9の段・ばらばら・全部から選び、問題数を決めるとその場で問題を作成。答えのページ付きでA4に印刷できます。登録不要。">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../">スマート子育てラボ</a>
+  <nav><a href="../kuku-print/">九九プリント</a><a href="../otoshidama/">お年玉の相場</a></nav>
+</div></header>
+<main>
+  <h1>九九プリント（無料・答え付き・A4印刷）</h1>
+  <p class="lead">段と問題数を選んで「プリントをつくる」を押すと、その場で問題が出ます。印刷すると、1枚目が問題、2枚目が答えになります。会員登録は要りません。</p>
+
+  <section class="card tool-controls" aria-labelledby="h-make">
+    <h2 id="h-make" style="margin-top:0">プリントをつくる</h2>
+    <div class="form-grid">
+      <label>どの段にしますか？
+        <select id="dan">
+          <option value="1">1のだん</option><option value="2">2のだん</option><option value="3">3のだん</option>
+          <option value="4">4のだん</option><option value="5">5のだん</option><option value="6">6のだん</option>
+          <option value="7">7のだん</option><option value="8">8のだん</option><option value="9">9のだん</option>
+          <option value="random" selected>ばらばら（1〜9の段から出題）</option>
+          <option value="all">全部（九九81問すべて）</option>
+        </select>
+      </label>
+      <label>問題数
+        <select id="count">
+          <option value="9">9問</option><option value="10">10問</option><option value="20">20問</option>
+          <option value="30" selected>30問</option><option value="40">40問</option><option value="50">50問</option>
+        </select>
+      </label>
+    </div>
+    <p class="check"><label class="check"><input type="checkbox" id="shuffle" checked>問題の順番をばらばらにする</label></p>
+    <p class="check"><label class="check"><input type="checkbox" id="swap">「かけられる数」と「かける数」を入れかえて出す（3×4 と 4×3 が混ざります）</label></p>
+    <button class="btn" id="make" type="button">プリントをつくる</button>
+    <button class="btn sub" id="print" type="button">印刷する（A4）</button>
+    <p class="small" id="msg" role="status"></p>
+  </section>
+
+  <section class="print-area" aria-label="プリントのプレビュー">
+    <div class="sheet" id="qsheet">
+      <div class="sheet-head"><span class="title" id="qtitle">九九プリント</span><span>名前 <span class="blank"></span></span><span>日付 <span class="blank"></span></span><span>点 <span class="blank" style="min-width:3em"></span> /<span id="qtotal"></span></span></div>
+      <ol class="problems c2" id="qlist"></ol>
+      <div class="sheet-foot">スマート子育てラボ</div>
+    </div>
+    <div class="sheet answer-sheet" id="asheet">
+      <div class="sheet-head"><span class="title" id="atitle">答え</span></div>
+      <ol class="problems c2" id="alist"></ol>
+      <div class="sheet-foot">スマート子育てラボ</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>九九プリントの使い方（親向けのコツ）</h2>
+    <ul>
+      <li><strong>まずは1つの段から。</strong>2・5・3・4の段から始め、できたら次の段へ進む子が多いです（進め方はお子さんに合わせてください）。</li>
+      <li><strong>タイムを測ると続きます。</strong>「30問を何分で解けたか」を記録すると、前回の自分と比べられます。</li>
+      <li><strong>「ばらばら」で定着を確認。</strong>順番どおりに言えても、バラバラに出されると詰まることがあります。覚えたつもりの確認に使えます。</li>
+      <li><strong>間違えた問題だけ作り直す。</strong>苦手な段だけを選んで、もう一度プリントにしましょう。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>よくある質問</h2>
+    <details><summary>印刷がA4からはみ出します。</summary><p>印刷画面で「用紙サイズ：A4」「倍率：100%（または自動）」を選んでください。1枚目が問題、2枚目が答えです。</p></details>
+    <details><summary>答えのページだけ印刷できますか？</summary><p>印刷画面の「ページ」の指定で「2」を選ぶと答えだけ、「1」を選ぶと問題だけ印刷できます。</p></details>
+    <details><summary>データは保存されますか？</summary><p>問題はお使いの端末の中で作られ、入力内容は送信・保存されません。</p></details>
+  </section>
+
+  <section class="cta" aria-labelledby="h-app">
+    <h2 id="h-app">アプリで練習するなら</h2>
+    <p>チンチラ物語 もふもふドリル（小学1〜3年向け）。九九もゲーム感覚で練習できます。<strong>無料・広告なし</strong>。</p>
+    <a class="btn" href="https://apps.apple.com/app/apple-store/id6838785632?pt=129569171&amp;ct=web_kuku&amp;mt=8" rel="noopener">App Store で見る（iPhone・iPad）</a>
+  </section>
+</main>
+<footer class="site-footer"><div class="inner">
+  <h2>このページについて</h2>
+  <p>作成者：スマート子育てラボ ／ 最終確認日：2026年12月11日</p>
+  <h2>数字の出典</h2>
+  <p>このページは計算練習用の問題を自動で作るもので、統計などの数字は使っていません。</p>
+</div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function range19(){return [1,2,3,4,5,6,7,8,9]}
+  function build(){
+    var dan=$('dan').value, n=parseInt($('count').value,10), doShuffle=$('shuffle').checked, swap=$('swap').checked, items=[];
+    if(dan==='all'){
+      for(var a=1;a<=9;a++)for(var b=1;b<=9;b++)items.push([a,b]);
+      n=81;
+    }else if(dan==='random'){
+      var pool=[];for(var a2=1;a2<=9;a2++)for(var b2=1;b2<=9;b2++)pool.push([a2,b2]);
+      pool=shuffle(pool);
+      while(items.length<n){ if(!pool.length){pool=shuffle(pool.concat(items.slice()))} items.push(pool.pop()); }
+    }else{
+      var d=parseInt(dan,10), bag=[];
+      while(items.length<n){ if(!bag.length){bag=shuffle(range19())} items.push([d,bag.pop()]); }
+      if(!doShuffle){items.sort(function(x,y){return x[1]-y[1]})}
+    }
+    if(dan==='all'&&doShuffle){items=shuffle(items)}
+    if(dan==='random'&&!doShuffle){items.sort(function(x,y){return x[0]-y[0]||x[1]-y[1]})}
+    if(swap){items=items.map(function(p){return Math.random()<0.5?[p[1],p[0]]:p})}
+    return items;
+  }
+  function render(){
+    var items=build(), n=items.length;
+    var danText=$('dan').options[$('dan').selectedIndex].text.replace(/（.*）/,'');
+    var cols=n<=20?'c2':(n<=40?'c3':'c4'); if(n===9)cols='c3';
+    var q=[],a=[];
+    items.forEach(function(p,i){
+      var no='<span class="no">('+(i+1)+')</span>';
+      q.push('<li>'+no+'<span>'+p[0]+' × '+p[1]+' =</span></li>');
+      a.push('<li>'+no+'<span>'+p[0]+' × '+p[1]+' = <span class="ans">'+(p[0]*p[1])+'</span></span></li>');
+    });
+    $('qlist').className='problems '+cols; $('alist').className='problems '+cols;
+    $('qlist').innerHTML=q.join(''); $('alist').innerHTML=a.join('');
+    $('qtitle').textContent='九九プリント（'+danText+'・'+n+'問）';
+    $('atitle').textContent='答え（'+danText+'・'+n+'問）';
+    $('qtotal').textContent=n;
+    $('msg').textContent=n+'問のプリントをつくりました。印刷すると、1枚目が問題・2枚目が答えです。';
+  }
+  function syncCount(){var all=$('dan').value==='all';$('count').disabled=all;}
+  $('dan').addEventListener('change',function(){syncCount();render()});
+  $('count').addEventListener('change',render);
+  $('shuffle').addEventListener('change',render);
+  $('swap').addEventListener('change',render);
+  $('make').addEventListener('click',render);
+  $('print').addEventListener('click',function(){window.print()});
+  syncCount();render();
+})();
+</script>
+</body>
+</html>
